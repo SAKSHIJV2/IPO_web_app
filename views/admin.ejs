@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage IPO | Admin</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2>IPO Admin</h2>
+      <ul>
+        <li class="active"><a href="#">Dashboard</a></li>
+        <li><a href="/manage">Manage IPO</a></li>
+      </ul>
+    </aside>
+    
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="header">
+        <h1>Upcoming IPO Information</h1>
+        
+      </div>
+
+      <section class="form-section">
+        <h2>IPO Information</h2>
+        <form action="/admin" method="POST"  class="ipo-form">
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Company Name</label>
+              <input type="text" name="company_name" placeholder="Enter Company Name" required />
+            </div>
+
+            <div class="form-group">
+              <label>Price Band</label>
+              <input type="text" name="price_band" placeholder="Not Issued" />
+            </div>
+
+            <div class="form-group">
+              <label>Open</label>
+              <input type="date" name="open_date" />
+            </div>
+
+            <div class="form-group">
+              <label>Close</label>
+              <input type="date" name="close_date" />
+            </div>
+
+            <div class="form-group">
+              <label>Issue Size</label>
+              <input type="text" name="issue_size" placeholder="Eg: ₹2900 Cr" />
+            </div>
+
+            <div class="form-group">
+              <label>Issue Type</label>
+              <select name="issue_type">
+                <option value="">Select Type</option>
+                <option value="Book Built">Book Built</option>
+                <option value="Fixed Price">Fixed Price</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Listing Date</label>
+              <input type="date" name="listing_date" />
+            </div>
+
+            <div class="form-group">
+              <label>Status</label>
+              <select name="status">
+                <option value="">Select Status</option>
+                <option value="Upcoming">Upcoming</option>
+                <option value="Ongoing">Ongoing</option>
+                <option value="Newly-Listed">Newly-Listed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Save IPO</button>
+            <button type="reset" class="btn-secondary">Cancel</button>
+          </div>
+          <% if (success) { %>
+            <script>alert("<%= success %>");</script>
+          <% } %>
+          <% if (result) { %>
+            <script>alert("<%= result %>");</script>
+          <% } %>
+
+        </form>
+      </section>
+    </main>
+    
+  </div>
+</body>
+</html>

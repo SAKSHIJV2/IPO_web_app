@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+        <h2>IPO Admin</h2>
+        <ul>
+            <li ><a href="/admin">Dashboard</a></li>
+            <li class="active"><a href="#">Manage IPO</a></li>
+        </ul>
+        </aside>
+        
+            <main class="dashboard-main">
+                <div class="dashboard-header">
+                    <h1>Upcoming IPO Dashboard</h1>
+                    <a href="/admin" class="dashboard-btn-primary">Register IPO</a>
+                </div>
+
+                <section class="dashboard-table-section">
+                    <table class="dashboard-table">
+                    <thead>
+                        <tr>
+                        
+                        <th>Company</th>
+                        <th>Price Band</th>
+                        <th>Open</th>
+                        <th>Close</th>
+                        <th>Issue Size</th>
+                        <th>Issue Type</th>
+                        <th>Listing Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (result && result.length > 0) { %>
+                        <% result.forEach((ipo) => { %>
+                        <tr data-id="<%= ipo.id %>">
+                        
+                            <td contenteditable="true" data-field="company_name"><%= ipo.company_name %></td>
+                            <td contenteditable="true" data-field="price_band"><%= ipo.price_band %></td>
+                            <td contenteditable="true" data-field="open_date"><%= new Date(ipo.open_date).toISOString().split('T')[0] %></td>
+                            <td contenteditable="true" data-field="close_date"><%= new Date(ipo.close_date).toISOString().split('T')[0]  %></td>
+                            <td contenteditable="true" data-field="issue_size"><%= ipo.issue_size %></td>
+                            <td contenteditable="true" data-field="issue_type"><%= ipo.issue_type %></td>
+                            <td contenteditable="true" data-field="listing_date"><%= new Date(ipo.listing_date).toISOString().split('T')[0] %></td>
+                            <td>
+                            <span contenteditable="true" data-field="status" class="dashboard-status <%= ipo.status.toLowerCase().replace('-', '_')%>">
+                                <%= ipo.status %>
+                            </span>
+                            </td>
+                
+                            <td class="dashboard-actions">
+                                
+                                <form action="/delete/<%= ipo.id %>" method="POST" style="display:inline;">
+                                    <button class="dashboard-btn-delete" type="submit">  🗑️</button>
+                                </form>
+                
+                            </td>
+                        </tr>
+                        <% }) %>
+                        <% } else { %>
+                            <tr>
+                            <td colspan="10" style="text-align: center;">No IPO records found.</td>
+                            </tr>
+                        <% } %>
+                    </tbody>
+                    
+                    </table>
+                </section>
+            </main>
+
+    </div>
+
+
+</body>
+</html>

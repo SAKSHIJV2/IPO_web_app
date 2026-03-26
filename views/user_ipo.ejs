@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upcoming IPOs</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="stylesheet" href="partials.css">
+  <link rel="stylesheet" href="user_ipo.css" />
+  
+</head>
+<body>
+  
+  <%-include("partials/header.ejs") %>
+  <main class="main-section">
+    <h1>Upcoming IPO</h1>
+    <p>Companies that have filed for an IPO with SEBI. Few details might be disclosed by the companies later.</p>
+
+    <div class="ipo-grid">
+      <% if(ipos && ipos.length >0){ %>
+        <% ipos.forEach(ipo => { %>
+          <div class="ipo-card">
+            <h2 class="company-name"><%= ipo.company_name %></h2>
+            <div class="ipo-details">
+              <div class="detail-box">
+                <strong>Price Band</strong>
+                <span><%= ipo.price_band || 'Not Issued' %></span>
+              </div>
+              <div class="detail-box">
+                <strong>Open</strong>
+                <span><%= ipo.open_date ? new Date(ipo.open_date).toISOString().split('T')[0] : 'Not Issued' %></span>
+              </div>
+              <div class="detail-box">
+                <strong>Close</strong>
+                <span><%= ipo.close_date ? new Date(ipo.close_date).toISOString().split('T')[0] : 'Not Issued' %></span>
+              </div>
+              <div class="detail-box">
+                <strong>Issue Size</strong>
+                <span><%= ipo.issue_size || 'Not Issued' %></span>
+              </div>
+              <div class="detail-box">
+                <strong>Issue Type</strong>
+                <span><%= ipo.issue_type || 'Not Issued' %></span>
+              </div>
+              <div class="detail-box">
+                <strong>Listing Date</strong>
+                <span><%= ipo.listing_date ? new Date(ipo.listing_date).toISOString().split('T')[0] : 'Not Issued' %></span>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      <% }else{ %>
+        <div><h2>No ipo to display here!</h2></div>
+      <% } %>
+    </div>
+  </main> 
+  <%-include("partials/footer.ejs") %>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+  <script>
+    const cards = document.querySelectorAll('.ipo-card');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry, index) => {
+        if (entry.isIntersecting) {
+          setTimeout(() => {
+            entry.target.classList.add('visible');
+          }, index * 150); // delay between cards (150ms each)
+        }
+      });
+    }, { threshold: 0.1 });
+
+    cards.forEach(card => observer.observe(card));
+  </script>
+
+
+</body>
+</html>

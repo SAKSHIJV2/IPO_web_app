@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="partials.css">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <%-include("partials/header.ejs") %>
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Stay Ahead with the Latest <span>Upcoming IPOs</span></h1>
+            <p>
+            Get real-time updates and insights about the most anticipated IPOs in the market.
+            Track company performance, issue size, and opening dates all in one place.
+            </p>
+            <a href="/signup" class="hero-btn">Explore Now</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="images/upcoming_ipo.jpg" alt="Upcoming IPO" />
+        </div>
+    </section>
+    <section class="investment-section hidden">
+        <h2 class="section-title">Why Investment Matters</h2>
+        <p class="section-subtitle">
+            Investing smartly helps you secure your future, grow your wealth, and achieve financial freedom.
+        </p>
+
+        <div class="investment-cards">
+            <div class="card">
+            <img src="images/grow.jpg" alt="Wealth Growth" />
+            <h3>Grow Your Wealth</h3>
+            <p>Investing allows your money to work for you, multiplying through interest, dividends, and capital gains.</p>
+            </div>
+
+            <div class="card">
+            <img src="images/financial_security.jpg" alt="Financial Security" />
+            <h3>Ensure Financial Security</h3>
+            <p>Building an investment portfolio helps you prepare for unexpected life events and ensures long-term stability.</p>
+            </div>
+
+            <div class="card">
+            <img src="images/goals.png" alt="Achieve Goals" />
+            <h3>Achieve Life Goals</h3>
+            <p>From buying a home to retiring comfortably — investment helps you reach your milestones faster.</p>
+            </div>
+
+            <div class="card">
+            <img src="images/future.jpg" alt="Future Planning" />
+            <h3>Plan for the Future</h3>
+            <p>Regular investments create a strong foundation for your future, ensuring peace of mind and financial independence.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="future-investment-area">
+        <div class="video-box">
+            <video autoplay muted loop playsinline>
+            <source src="/images/thumb_video.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+            </video>
+        </div>
+
+        <div class="text-box">
+            <h2>Invest in Tomorrow</h2>
+            <p>
+            The financial world is evolving faster than ever.  
+            Smart investing today means stronger opportunities tomorrow.  
+            Let your money grow with the future of innovation and technology.
+            </p>
+            <a href="/signup"><button class="cta-button">Explore Opportunities</button></a>
+        </div>
+        </section>
+
+    <%- include("partials/footer.ejs") %>
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+        const section = document.querySelector(".investment-section");
+        const cards = document.querySelectorAll(".card");
+
+        const revealSection = () => {
+            const sectionTop = section.getBoundingClientRect().top;
+            const triggerBottom = window.innerHeight * 0.85;
+
+            if (sectionTop < triggerBottom) {
+            section.classList.add("visible");
+            cards.forEach((card, index) => {
+                card.style.setProperty("--delay", index);
+            });
+            }
+        };
+
+        window.addEventListener("scroll", revealSection);
+    });
+    const futureSection = document.querySelector('.future-investment-area');
+
+        const appearOnScroll = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            }
+            });
+        }, { threshold: 0.25 });
+
+        appearOnScroll.observe(futureSection);
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="auth.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-box">
+
+      <form action="/login" method="POST">
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" name="email" placeholder="johndoe@gmail.com" required/>
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="password-wrapper">
+            <input type="password" name="password" placeholder="********" required/>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">Login</button>
+
+        <div class="divider">or sign in with</div>
+
+        <a href="/auth/google"><button type="button" class="btn-google">
+          <img src="/images/google.png" alt=""> Continue with Google
+        </button></a>
+
+        <p class="bottom-text">
+          Don't have an account? <a href="/signup">Create an account</a>
+        </p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
